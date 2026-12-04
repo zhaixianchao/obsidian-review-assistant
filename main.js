@@ -1627,11 +1627,19 @@ class SelectionToolbar {
   }
 
   show(left, top) {
+    // The review panel is the only context in which selection annotations are
+    // available. Check at the display boundary too, so gesture/keyboard paths
+    // cannot briefly create or reveal the toolbar after the panel was hidden.
+    if (!this.plugin.isReviewPanelVisible()) {
+      this.hide();
+      return false;
+    }
     const el = this.ensure();
     el.style.display = "flex";
     el.style.left = Math.round(left) + "px";
     el.style.top = Math.round(top) + "px";
     this.visible = true;
+    return true;
   }
 
   hide() {
@@ -3566,6 +3574,10 @@ class ReviewPlugin extends Plugin {
     this.pendingToolbarView = null;
     if (!view) return;
     if (typeof view.hasFocus === "boolean" && !view.hasFocus) return;
+    if (!this.isReviewPanelVisible()) {
+      this.selectionToolbar.hide();
+      return;
+    }
     this.maybeShowToolbar(view);
   }
 

@@ -1331,6 +1331,25 @@ test("selection toolbar waits until the mouse button or Shift is released", asyn
   assert.equal(plugin.selectionToolbar.visible, true);
 });
 
+test("flushing a pending selection does not show the toolbar while the review panel is hidden", async () => {
+  const { app, cm, reviewLeaf } = makeHarness("hello world");
+  const plugin = new ReviewPlugin(app);
+  await plugin.onload();
+  reviewLeaf.containerEl.getClientRects = () => [];
+  cm.state.selection.main = { head: 11, from: 6, to: 11, empty: false };
+
+  // A drag is in progress, so onEditorUpdate defers the toolbar until mouseup.
+  plugin.pointerDown = true;
+  plugin.onEditorUpdate({ view: cm, selectionSet: true, focusChanged: false, docChanged: false });
+  assert.equal(plugin.selectionToolbar.visible, false);
+
+  // Mouseup flushes the pending selection without an intervening editor update.
+  plugin.pointerDown = false;
+  plugin.flushPendingToolbar();
+  assert.equal(plugin.selectionToolbar.visible, false);
+  assert.equal(plugin.selectionToolbar.el, null, "a hidden panel must not create the toolbar DOM");
+});
+
 test("pressing the floating toolbar buttons does not hide or break them", async () => {
   const { app, cm } = makeHarness("hello world");
   const plugin = new ReviewPlugin(app);
