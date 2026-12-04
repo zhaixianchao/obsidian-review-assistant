@@ -1,0 +1,35 @@
+# Obsidian runtime files
+
+data.json
+data.json.*
+reviews/
+reviews/**
+
+# Local test vaults and generated diagnostics
+
+.smoke-ud/
+.smoke-vault/
+.smoke-diag.mjs
+.smoke-multi2.mjs
+.shard-e2e.mjs
+
+# Local deployment backups and logs
+
+.deploy-backup-*/
+ledger.md
+
+# Dependencies and tooling
+
+node_modules/
+npm-debug.log*
+.npm/
+coverage/
+.DS_Store
+Thumbs.db
+
+# Editors
+
+.idea/
+.vscode/
+*.swp
+*.swo

@@ -1,0 +1,14 @@
+{
+  "name": "obsidian-review-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Word-style comments and tracked changes for Obsidian notes, with review data stored outside Markdown.",
+  "scripts": {
+    "build": "node build.js",
+    "test": "node --test tests/core.test.js tests/integration.test.js",
+    "verify": "npm run build && npm test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

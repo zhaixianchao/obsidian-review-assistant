@@ -1,0 +1,9 @@
+{
+  "id": "review-assistant",
+  "name": "Review Assistant",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "Word-style comments and tracked changes for notes. Review data stays out of your Markdown.",
+  "author": "WorkBuddy",
+  "isDesktopOnly": false
+}

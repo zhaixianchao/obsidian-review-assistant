@@ -1,0 +1,476 @@
+/* Review Assistant — decorations */
+
+/*
+ * Only the markers are clickable: badges ("注1" / "删1" / "增1", the "k/n"
+ * link chip) and the caret-comment pin show the pointer cursor. Commented,
+ * deleted and inserted text keeps the editor's normal text cursor so it can be
+ * clicked and selected like any other text. Forced here because Obsidian and
+ * some themes style editor content with their own cursor rules.
+ */
+.cm-editor .rv-badge,
+.cm-editor .rv-badge-link,
+.cm-editor .rv-comment-pin {
+  cursor: pointer !important;
+}
+
+.cm-editor .rv-insert,
+.cm-editor .rv-delete,
+.cm-editor .rv-comment {
+  cursor: text !important;
+}
+
+.rv-insert {
+  color: var(--text-success, #0b7a3b);
+  background: rgba(16, 185, 129, 0.14);
+  border-bottom: 1px solid var(--text-success, #10b981);
+  border-radius: 2px;
+  /* No horizontal padding: adjacent suggestion segments must not open a gap
+     that reads like a space between characters. */
+  padding: 0;
+  white-space: pre-wrap;
+}
+
+.rv-insert-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Never show an empty suggestion marker if the text is momentarily empty. */
+.rv-insert-text:empty::before {
+  content: "…";
+  opacity: 0.55;
+}
+
+/* A struck line break has no visible glyph in CodeMirror, so show a clear
+   paragraph mark at the deleted newline. */
+.rv-delete-newline {
+  display: inline-block;
+  color: var(--text-error, #b42318);
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px dashed rgba(239, 68, 68, 0.7);
+  border-radius: 3px;
+  padding: 0 3px;
+  margin: 0 1px;
+  font-size: 0.85em;
+  line-height: 1.35;
+  text-decoration: line-through;
+  cursor: pointer;
+  user-select: none;
+  vertical-align: baseline;
+}
+
+.rv-delete {
+  color: var(--text-error, #b42318);
+  background: rgba(239, 68, 68, 0.12);
+  border-bottom: 1px dashed rgba(239, 68, 68, 0.6);
+  text-decoration: line-through;
+}
+
+.rv-comment {
+  background: rgba(250, 204, 21, 0.24);
+  border-bottom: 2px solid #d9a400;
+  border-radius: 2px;
+}
+
+.rv-badge {
+  display: inline-block;
+  margin-left: 2px;
+  padding: 0 4px;
+  border-radius: 7px;
+  font-size: 0.72em;
+  font-weight: 700;
+  line-height: 1.5;
+  vertical-align: super;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.rv-badge:hover {
+  box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.35);
+}
+
+.rv-badge-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* "1/3" marker: this badge is one of three linked positions of a record. */
+.rv-badge-link {
+  margin-left: 3px;
+  padding: 0 3px;
+  border-radius: 5px;
+  background: rgba(124, 58, 237, 0.16);
+  color: var(--text-accent, #7c3aed);
+  font-size: 0.9em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.rv-badge-link:hover {
+  background: rgba(124, 58, 237, 0.3);
+}
+
+.rv-badge-comment {
+  background: rgba(250, 204, 21, 0.35);
+  color: #7a5d00;
+  border: 1px solid rgba(217, 164, 0, 0.8);
+}
+
+.rv-badge-delete {
+  background: rgba(239, 68, 68, 0.16);
+  color: #b42318;
+  border: 1px solid rgba(239, 68, 68, 0.6);
+}
+
+.rv-badge-insert {
+  background: rgba(16, 185, 129, 0.16);
+  color: #0b7a3b;
+  border: 1px solid rgba(16, 185, 129, 0.6);
+}
+
+/* Current position + linked-position navigation, on one compact line */
+
+.review-position-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 2px 0;
+}
+
+.review-position-bar .review-quote {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+}
+
+.review-range-nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+  font-size: var(--font-ui-smaller, 0.82em);
+}
+
+.review-range-nav .review-range-button {
+  flex: none;
+}
+
+.rv-comment-pin {
+  color: #8a6d00;
+  background: rgba(250, 204, 21, 0.2);
+  border-radius: 3px;
+  padding: 0 3px;
+  font-size: 0.85em;
+  cursor: pointer;
+  user-select: none;
+}
+
+.review-mode .cm-content {
+  caret-color: var(--text-normal, #222);
+}
+
+/* Status bar */
+
+.review-status {
+  cursor: pointer;
+}
+
+.review-status:hover {
+  color: var(--text-accent, #7c3aed);
+}
+
+/* Review list panel */
+
+.review-list {
+  padding: 0 8px 16px;
+}
+
+.review-list-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 2px 4px;
+  font-size: 1em;
+  min-width: 0;
+}
+
+.review-list-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.review-tracking-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-success, #10b981);
+}
+
+.review-list-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--background-modifier-border, #ddd);
+}
+
+/*
+ * Buttons inherit the theme's native styling (colours, border, radius, hover,
+ * .mod-cta accent). Only the size is reduced so four actions fit the sidebar.
+ */
+.review-list-actions .review-action-button,
+.review-card-actions .review-action-button,
+.review-range-nav .review-action-button {
+  width: auto;
+  height: auto;
+  min-height: 0;
+  padding: 2px 9px;
+  font-size: var(--font-ui-smaller, 0.82em);
+  line-height: 1.6;
+  white-space: nowrap;
+  box-shadow: none;
+}
+
+.review-range-nav .review-action-button {
+  min-width: 26px;
+  padding: 2px 6px;
+  font-size: 1em;
+  text-align: center;
+}
+
+/* Text arrows: a touch larger so "‹" reads as a chevron, not a quote mark. */
+.review-range-nav .review-range-button {
+  font-size: 1.15em;
+  font-weight: 600;
+  line-height: 1.1;
+  padding: 1px 6px;
+}
+
+.review-list-actions .review-action-button.is-active {
+  border-color: var(--text-accent, #7c3aed);
+  color: var(--text-accent, #7c3aed);
+}
+
+.review-range-nav .review-range-picker {
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  padding: 1px 6px;
+}
+
+.review-modal-actions button {
+  padding: 4px 10px;
+  cursor: pointer;
+  border: 1px solid var(--background-modifier-border, #ccc);
+  border-radius: 5px;
+  background: var(--background-modifier-form-field, #fff);
+  color: var(--text-normal, #222);
+  font-size: 0.85em;
+}
+
+.review-section {
+  padding-top: 8px;
+}
+
+.review-section-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 6px;
+  font-size: 0.85em;
+  font-weight: 600;
+  color: var(--text-muted, #666);
+  letter-spacing: 0.02em;
+}
+
+.review-count {
+  padding: 0 6px;
+  border-radius: 8px;
+  background: var(--background-modifier-border, #e5e5e5);
+  color: var(--text-muted, #666);
+  font-size: 0.9em;
+  font-variant-numeric: tabular-nums;
+}
+
+.review-empty {
+  color: var(--text-muted, #888);
+  font-size: 0.85em;
+  line-height: 1.5;
+}
+
+.review-card {
+  padding: 6px 8px;
+  margin-bottom: 6px;
+  border: 1px solid var(--background-modifier-border, #ddd);
+  border-left: 3px solid var(--background-modifier-border, #ddd);
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.review-card:hover {
+  background: var(--background-modifier-hover, #f7f7f7);
+}
+
+.review-card.is-focused {
+  border-left-color: var(--text-accent, #7c3aed);
+  box-shadow: 0 0 0 1px var(--text-accent, #7c3aed);
+}
+
+.review-card.is-resolved {
+  opacity: 0.6;
+}
+
+.review-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.review-tag {
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 0.75em;
+  font-weight: 600;
+}
+
+.review-tag-comment {
+  background: rgba(250, 204, 21, 0.28);
+  color: #7a5d00;
+}
+
+.review-tag-insert {
+  background: rgba(16, 185, 129, 0.2);
+  color: #0b7a3b;
+}
+
+.review-tag-delete {
+  background: rgba(239, 68, 68, 0.18);
+  color: #b42318;
+  text-decoration: line-through;
+}
+
+.review-author {
+  color: var(--text-muted, #888);
+  font-size: 0.75em;
+}
+
+.review-lost {
+  color: var(--text-error, #b42318);
+  font-size: 0.75em;
+}
+
+.review-quote {
+  margin: 2px 0;
+  padding: 1px 6px;
+  border-left: 2px solid var(--background-modifier-border, #ccc);
+  color: var(--text-muted, #888);
+  font-size: 0.78em;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.review-body {
+  font-size: 0.85em;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.review-diff {
+  font-family: var(--font-monospace, monospace);
+}
+
+.review-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: 4px;
+  margin-left: auto;
+  justify-content: flex-end;
+}
+
+/* Floating selection actions */
+
+.review-selection-toolbar {
+  position: fixed;
+  z-index: 200;
+  display: none;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--background-modifier-border, #ccc);
+  border-radius: 6px;
+  background: var(--background-primary, #fff);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+
+.review-selection-button {
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-normal, #222);
+  font-size: 0.8em;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.review-selection-button:hover {
+  background: var(--background-modifier-hover, #f0f0f0);
+  color: var(--text-accent, #7c3aed);
+}
+
+/* Modal */
+
+.review-modal textarea.review-comment-input {
+  width: 100%;
+  min-height: 110px;
+  resize: vertical;
+  margin: 8px 0 12px;
+}
+
+.review-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.review-modal-linked {
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px solid var(--background-modifier-border, #ddd);
+}
+
+.review-modal-linked h3 {
+  margin: 0 0 8px;
+  font-size: 0.9em;
+  font-weight: 600;
+}
+
+.review-linked-button {
+  display: block;
+  width: 100%;
+  margin-bottom: 6px;
+  padding: 6px 10px;
+  text-align: left;
+  border: 1px solid var(--background-modifier-border, #ccc);
+  border-radius: 5px;
+  background: var(--background-primary, #fff);
+  color: var(--text-normal, #222);
+  font-size: 0.85em;
+  cursor: pointer;
+}
+
+.review-linked-button:hover {
+  background: var(--background-modifier-hover, #f0f0f0);
+  color: var(--text-accent, #7c3aed);
+}
